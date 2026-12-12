@@ -33,17 +33,21 @@ async function readFolder() {
     }
     saved.sort((a,b)=>String(b.received_at_utc).localeCompare(String(a.received_at_utc)));
     list.replaceChildren();
-    for(const {report:r,received_at_utc:time} of saved){
+    for(const {report:r} of saved){
         const item=document.createElement('li');
         item.className='report';
         const details=document.createElement('details');
         const summary=document.createElement('summary');
-        summary.textContent=r.report_id.slice(0,8).toUpperCase()+'  ·  '+(r.os?.family||'Windows')+' '+(r.os?.version||'')+'  ·  '+new Date(time).toLocaleString('zh-CN');
+        summary.textContent='回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  '+[r.os?.family || '待确认',r.os?.version].filter(Boolean).join(' ');
         details.append(summary);
+        const description=r.display_adapters?.join('、') || '';
+        const parts=r.schema_version===2 && description.match(/^(.*?) · 独立显存 (\d{1,3}(?:\.\d)? GB)$/);
+        const gpus=r.schema_version===1 ? r.nvidia?.gpus || [] : [];
+        const model=gpus.map(g=>g.model).join('、') || (parts ? parts[1] : description);
+        const memory=gpus.map(g=>g.total_vram_mib ? g.total_vram_mib+' MiB' : '待确认').join('、') || parts?.[2];
         const lines=[
-            r.nvidia?.gpus?.map(g=>[g.model,g.total_vram_mib+' MiB','驱动 '+g.driver].join(' · ')).join(' / ') || r.display_adapters?.join('、') || '未检测到显卡',
-            r.schema_version===2?'架构 · '+(r.os?.architecture||'浏览器未提供'):'WSL '+(r.wsl?.version||r.wsl?.status||'未知'),
-            r.schema_version===2?'网页未检测显存、驱动、WSL 和 Docker。':'Docker '+(r.docker?.server_version||r.docker?.server_status||'未知')
+            '显卡型号 · '+(model || '待确认'),
+            '独立显存 · '+(memory || '待确认')
         ];
         for (const line of lines) {const p=document.createElement('p');p.textContent=line;details.append(p);}
         item.append(details);

@@ -1,6 +1,7 @@
 'use strict';
 const button = document.querySelector('#collect');
 const statusText = document.querySelector('#status');
+const vram = document.querySelector('#vram');
 const encode = s => new TextEncoder().encode(s);
 const to64 = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer)));
 const from64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
@@ -18,18 +19,16 @@ async function readSystem() {
     const platform=hints?.platform || navigator.platform || '';
     const family=/^Win/i.test(platform)?'Windows':/Android/i.test(platform)?'Android':
         /^Mac/i.test(platform)?'macOS':/Linux/i.test(platform)?'Linux':/iPhone|iPad|iOS/.test(platform)?'iOS':'未知系统';
-    const os={family,version:'',architecture:''};
+    const os={family,version:''};
     try {
-        const {platformVersion, architecture, bitness}=await hints.getHighEntropyValues(['platformVersion','architecture','bitness']);
+        const {platformVersion}=await hints.getHighEntropyValues(['platformVersion']);
         if(family==='Windows') {
             const major=Number.parseInt(platformVersion,10);
             os.version=major>=13?'11 或更高':major>=1&&major<=10?'10':'';
-        } else if (/^[0-9.]{1,16}$/.test(platformVersion)) os.version=platformVersion;
-        if (['x86','arm'].includes(architecture)) {
-            os.architecture=architecture==='x86' && bitness==='64'?'x64':
-                architecture==='arm' && bitness==='64'?'ARM64':architecture;
+        } else if (family!=='未知系统' && /^\d{1,3}(\.\d+)*$/.test(platformVersion)) {
+            os.version=platformVersion.split('.')[0];
         }
-    } catch { /* 可选的系统版本和架构信息可能不可用。 */ }
+    } catch { /* 浏览器可能只提供系统名称。 */ }
     return os;
 }
 function readDisplay() {
@@ -43,14 +42,17 @@ function readDisplay() {
         const angle=renderer.match(/^ANGLE \([^,]+,\s*(.+),\s*[^,]+\)$/i);
         renderer=(angle?.[1]||renderer).replace(/\s*\(0x[0-9a-f]+\)/ig,'')
             .replace(/\s+(?:Direct3D|D3D|vs_|OpenGL|Vulkan).*/i,'').replace(/[\u0000-\u001f]/g,'').trim();
-        return renderer?[renderer.slice(0,180)]:[];
+        return renderer?[renderer.split(' · 独立显存 ')[0].slice(0,170)]:[];
     } catch {return [];}
     finally {try{gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{}}
 }
 async function protect(config) {
     const id=randomID(),nonce=randomID();
+    const adapters=readDisplay();
+    // Keep the optional, self-reported capacity with the single v2 display description.
+    if(vram.value!=='') adapters[0]=(adapters[0]||'待确认')+' · 独立显存 '+Number(vram.value)+' GB';
     const data={schema_version:2,report_id:id,node_label:id.slice(0,8),collected_at_utc:new Date().toISOString(),
-        os:await readSystem(),display_adapters:readDisplay()};
+        os:await readSystem(),display_adapters:adapters};
     const rsa=await crypto.subtle.importKey('jwk',config.encrypt,rsaWrap,false,['encrypt']);
     const raw=crypto.getRandomValues(new Uint8Array(64)),iv=crypto.getRandomValues(new Uint8Array(16));
     const aes=await crypto.subtle.importKey('raw',raw.slice(0,32),'AES-CBC',false,['encrypt']);
@@ -64,7 +66,7 @@ async function protect(config) {
     return body;
 }
 async function send(attempt) {
-    const config=await fetch('class-link.json?v=4&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
+    const config=await fetch('class-link.json?v=5&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
     const ready=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(config.origin);
     const backup=/^https:\/\/cogpu-browser-relay-[a-z0-9]+-37080\.app\.github\.dev$/.test(config.backup) &&
         Date.now() < Date.parse(config.backupUntil);
@@ -89,7 +91,14 @@ async function send(attempt) {
 }
 button.addEventListener('click',async()=>{
     if(busy||sent)return;
+    if(!packet && (!vram.checkValidity() || (vram.value!=='' &&
+       (!/^\d{1,3}(\.\d)?$/.test(vram.value) || Number(vram.value)<=0 || Number(vram.value)>512)))) {
+        message('请用 GB 填写显存大小，例如填 8。不清楚可以留空。','failed');
+        vram.focus();
+        return;
+    }
     busy=true;
+    vram.disabled=true;
     button.disabled=true;
     button.textContent='正在提交…';
     for(let i=0;i<2;i++){
@@ -98,6 +107,7 @@ button.addEventListener('click',async()=>{
     }
     if(!sent){
         button.disabled=false;
+        vram.disabled=Boolean(packet);
         button.textContent='重新提交';
         message('未收到成功回执，请确认网络和收集人在线后重试。','failed');
     }
