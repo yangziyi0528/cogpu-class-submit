@@ -1,59 +1,31 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="referrer" content="no-referrer">
-    <title>CoGPU 班级电脑配置提交</title>
-    <style>
-        :root { font: 16px/1.65 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #162944; background: #edf3fc; }
-        * { box-sizing: border-box; }
-        body { margin: 0; }
-        header { padding: 17px max(20px, calc((100% - 640px) / 2)); font-size: 20px; font-weight: 760; background: #fff; border-bottom: 1px solid #dbe5f2; }
-        main { width: min(640px, calc(100% - 36px)); margin: clamp(24px, 8vw, 78px) auto; }
-        article { padding: clamp(26px, 6vw, 54px); border-radius: 20px; color: #fff; background: linear-gradient(125deg, #102545, #1a4080); }
-        h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.25; margin: 0; }
-        p { margin: 16px 0 24px; color: #dbebff; }
-        a { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 10px; background: #fff; color: #173a76; font-weight: 750; text-decoration: none; min-height: 50px; }
-        a[hidden] { display: none; }
-        a:focus-visible { outline: 3px solid #8de4d0; outline-offset: 4px; }
-        .step { margin: 15px 0 0; font-size: 15px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.app.github.dev https://*.trycloudflare.com https://*.devtunnels.ms; form-action 'none'; base-uri 'none'">
+  <title>提交电脑配置 · CoGPU 第 2 组</title>
+  <link rel="stylesheet" href="inbox.css">
+  <script src="submit.js" defer></script>
 </head>
 <body>
-    <header>CoGPU</header>
-    <main>
-        <article>
-            <h1>提交电脑配置</h1>
-            <p>Windows 采集工具会提交系统版本、显卡、显存、驱动、WSL 和 Docker 状态。</p>
-            <a id="download" hidden referrerpolicy="no-referrer">下载采集工具</a>
-            <p class="step" id="status" role="status">正在检查接收入口…</p>
-        </article>
-    </main>
-    <script>
-        const download = document.querySelector('#download');
-        const status = document.querySelector('#status');
-        async function loadClassLink() {
-            try {
-                const response = await fetch('class-link.json', { cache: 'no-store' });
-                if (!response.ok) throw new Error('class link unavailable');
-                const { downloadUrl } = await response.json();
-                if (!downloadUrl) {
-                    status.textContent = '本次收集暂未开启，请等收集人通知。';
-                    return;
-                }
-                const url = new URL(downloadUrl);
-                if (url.protocol !== 'https:' || !/^[a-z0-9-]+\.app\.github\.dev$/.test(url.hostname) ||
-                    !/^\/class\/[a-f0-9]{32}\/download$/.test(url.pathname) || url.username || url.password ||
-                    url.search || url.hash || url.port) throw new Error('invalid download address');
-                download.href = url.href;
-                download.hidden = false;
-                status.textContent = '下载后双击文件，看到「发送成功」即可。';
-            } catch {
-                status.textContent = '暂时无法获取采集工具，请稍后刷新此页。';
-            }
-        }
-        void loadClassLink();
-    </script>
+  <header><nav><span class="logo"><i class="mark" aria-hidden="true"></i>CoGPU</span>第 2 组 · 硬件环境</nav></header>
+  <main>
+    <article>
+      <p class="eyebrow">班级配置收集</p>
+      <h1>提交电脑配置</h1>
+      <p class="desc">请在要参加实验的 Windows 电脑上下载，<br>然后双击文件，看到「发送成功」就完成了。</p>
+      <svg class="art" aria-hidden="true" viewBox="0 0 130 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="10" y="18" width="107" height="73" rx="9" fill="#255288"/><path d="M12 74h103M64 93v10m-21 1h41"/><rect x="43" y="31" width="41" height="30" rx="5" fill="#91e6d5" stroke="#91e6d5"/><path d="M55 46h17m-9-7v14" stroke="#143765"/><path d="M35 37h7m-7 9h7m-7 9h7m43-18h7m-7 9h7m-7 9h7" stroke="#91e6d5"/>
+      </svg>
+      <a class="button" id="download" href="CoGPU-Collect.cmd" download="CoGPU-Collect.cmd">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        下载采集工具</a>
+      <p id="status" role="status" >正在检查收集人是否在线…</p>
+    </article>
+    <p class="note">运行工具即同意将 Windows 版本、显卡、显存、驱动、WSL 和 Docker 状态加密发给第 2 组收集人，用于实验环境准备。只下载不会提交。</p>
+    
+  </main>
 </body>
 </html>

@@ -1,0 +1,33 @@
+* {box-sizing:border-box}
+:root {color-scheme:light; font:16px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif; color:#122a49; background:#f0f5fb}
+body {margin:0}
+header {background:#fff; border-bottom:1px solid #d8e2ef}
+nav,main {width:min(730px,calc(100% - 36px));margin:auto}
+nav,.logo,.button {display:flex; align-items:center}
+nav {height:70px;justify-content:space-between;color:#526680;font-size:.94rem}
+.logo {gap:10px;font-size:1.35rem;color:#10294b;font-weight:750;letter-spacing:-.03em}
+.mark {position:relative;width:32px;height:32px;border-radius:9px;background:#2159cf}
+.mark:before {content:"";position:absolute;left:8px;top:8px;width:7px;height:7px;border-radius:1.5px;background:white;box-shadow:9px 0 white,0 9px white,9px 9px #72ddd2}
+main {padding:clamp(36px,10vh,108px) 0 42px}
+article {isolation:isolate;position:relative;overflow:hidden;padding:clamp(30px,6vw,54px);border-radius:22px;background:linear-gradient(118deg,#0f2648,#153e77);color:white;box-shadow:0 16px 38px -21px #07225065}
+article:before {content:"";z-index:-1;position:absolute;inset:-140px -130px -90px 35%;transform:rotate(-20deg);background:linear-gradient(#a3cfff20 1px,transparent 1px),linear-gradient(90deg,#a3cfff20 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent,#000)}
+.eyebrow {font-size:.96rem;font-weight:650;color:#8ee6d9;margin:0 0 14px}
+h1 {margin:0; font-size:clamp(1.8rem,6vw,2.7rem);line-height:1.28;letter-spacing:-.035em}
+.desc {margin:15px 0 29px;max-width:430px;color:#deebff;font-size:1.04rem}
+.art {position:absolute;width:140px;right:7%;top:22%;color:#a5cdff;pointer-events:none}
+.button {width:fit-content;gap:10px;padding:13px 24px;min-height:54px;border:0;border-radius:11px;background:#fff;color:#15366c;font:inherit;font-size:1.06rem;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px #07193230}
+.button:hover {background:#e9f3ff}
+.button:focus-visible {outline:3px solid #7de5cc;outline-offset:4px}
+.button:disabled {opacity:.78;cursor:wait}
+.button svg {width:22px;height:22px}
+#status {margin:18px 0 0;color:#dceaff;font-size:.98rem}
+#status[data-state=ok] {color:#a3f4df}
+#status[data-state=wait] {color:#ffe1b9}
+.note {margin:24px 6px;color:#4f637d;font-size:.94rem}
+[hidden]{display:none!important}
+#list {margin:22px 0 0;padding:0}
+.report {list-style:none;background:white;padding:20px;border:1px solid #d7e4f4;border-radius:14px;margin-top:10px;overflow-wrap:anywhere}
+.report summary {color:#163e70;cursor:pointer;font-weight:650}
+.report p {margin:10px 0 0}
+@media(max-width:740px){.art{display:none} .desc{max-width:none}}
+@media(max-width:460px){nav{height:60px} main{padding-top:30px} .button{width:100%;justify-content:center} article{padding:29px 23px} nav{font-size:.88rem}}

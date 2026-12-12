@@ -1,1 +1,11 @@
-{"downloadUrl":"https://cogpu-class-relay-r7gpj4v6qv9vc5g45-37080.app.github.dev/class/baeae232ee88475cb437f8f6fd1baa8a/download"}
+{
+  "v": 2,
+  "origin": "https://msg-lexmark-described-evolution.trycloudflare.com",
+  "keyId": "e0f6cd0ba8c81b3f8dc5073f",
+  "verify": {
+    "kty": "RSA",
+    "n": "-Ihg6tTu-Rx3wEoW9CcHlfaQ274bqK1P1NynkNAlao0LmXUcm_n_tJZeuS4OKmBGmDwh4iS-wLJcLeOOugrJXwSTG9ZJGdOy-9wHla9AdwVvOGEFtXqv_tNLUch5qw6WVgTNFqb8ZAuny5DBT6SNzRkAc9qMjeqbeupO27RCyp7H6i0tPQoD4sFjn0mW0LKkWAe1woIdcZAu4mPNLGPJNNv4g4xquVZTt6LGY4OWzgRQLuDgtZaQvcdpdwpK1s1kLvlorEztfWd3jNULUhn07-YL81CeYyoSOuI4oPsNBjjFjFs23pV4PIWQWwwkk1zuKv3J2JaUDCLE6xZCDUQDP3By_NP92Je7JM5guSvDF0KkTnWpFnbB9hf_o2YGE4mb9aMcZ7dHULYdfzkb7IPNddFepq4Jo1_D4tHRaAz0a1YN5BlF4E16jL-PdW0G_yFSWuGVvP_u6jCy_np6LdsGnOtxAqBitsk_yZAz3We6587-IEZk6yRkW7mX8YqTEduh",
+    "e": "AQAB"
+  },
+  "downloadUrl": "CoGPU-Collect.cmd"
+}

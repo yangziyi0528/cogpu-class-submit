@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src http://127.0.0.1:47836; form-action 'none'; base-uri 'none'">
+  <title>查看班级报告 · CoGPU 第 2 组</title>
+  <link rel="stylesheet" href="../inbox.css">
+  <script src="open.js" defer></script>
+</head>
+<body>
+  <header><nav><span class="logo"><i class="mark" aria-hidden="true"></i>CoGPU</span>第 2 组 · 硬件环境</nav></header>
+  <main>
+    <article>
+      <p class="eyebrow">收集人专用</p>
+      <h1>收到的报告</h1>
+      <p class="desc">在收集电脑上查看同学提交的配置。</p>
+      <svg class="art" aria-hidden="true" viewBox="0 0 130 120" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="29" y="15" width="70" height="78" rx="8" fill="#1f4b83"/><path d="M46 34h36M46 49h24M46 64h33"/><path d="M28 57 12 80v24h104V80L99 57M12 80h32l6 9h28l5-9h33" fill="#255288"/><circle cx="99" cy="28" r="17" fill="#91e6d5" stroke="#91e6d5"/><path d="m92 28 5 5 9-10" stroke="#133863"/>
+      </svg>
+      <button class="button" id="view" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        查看收到的报告</button>
+      <p id="status" role="status" hidden></p>
+    </article>
+    <p class="note">报告保存在你的电脑上，网页不对外展示任何同学的配置。</p>
+    <ul id="list" hidden></ul>
+  </main>
+</body>
+</html>
