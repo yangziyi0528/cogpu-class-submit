@@ -28,7 +28,7 @@ async function readFolder() {
             const file=await handle.getFile();
             if(file.size>65536) continue;
             const v=JSON.parse(await file.text());
-            if(v.report?.report_id+'.json'===name && v.report?.schema_version===1) saved.push(v);
+            if(v.report?.report_id+'.json'===name && [1,2].includes(v.report?.schema_version)) saved.push(v);
         } catch { /* Ignore incomplete files. */ }
     }
     saved.sort((a,b)=>String(b.received_at_utc).localeCompare(String(a.received_at_utc)));
@@ -42,8 +42,8 @@ async function readFolder() {
         details.append(summary);
         const lines=[
             r.nvidia?.gpus?.map(g=>[g.model,g.total_vram_mib+' MiB','驱动 '+g.driver].join(' · ')).join(' / ') || r.display_adapters?.join('、') || '未检测到显卡',
-            'WSL '+(r.wsl?.version||r.wsl?.status||'未知'),
-            'Docker '+(r.docker?.server_version||r.docker?.server_status||'未知')
+            r.schema_version===2?'架构 · '+(r.os?.architecture||'浏览器未提供'):'WSL '+(r.wsl?.version||r.wsl?.status||'未知'),
+            r.schema_version===2?'网页未检测显存、驱动、WSL 和 Docker。':'Docker '+(r.docker?.server_version||r.docker?.server_status||'未知')
         ];
         for (const line of lines) {const p=document.createElement('p');p.textContent=line;details.append(p);}
         item.append(details);
