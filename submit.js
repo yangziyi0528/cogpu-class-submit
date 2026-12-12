@@ -63,9 +63,13 @@ async function protect(config) {
     body.tag=to64(await crypto.subtle.sign('HMAC',mac,encode(auth)));
     return body;
 }
-async function send() {
-    const config=await fetch('class-link.json?v=3&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
-    if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(config.origin) || !config.encrypt) throw Error('unavailable');
+async function send(attempt) {
+    const config=await fetch('class-link.json?v=4&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
+    const ready=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(config.origin);
+    const backup=/^https:\/\/cogpu-browser-relay-[a-z0-9]+-37080\.app\.github\.dev$/.test(config.backup) &&
+        Date.now() < Date.parse(config.backupUntil);
+    if (backup && (!ready || attempt===1)) config.origin=config.backup;
+    else if(!ready || !config.encrypt) throw Error('unavailable');
     const key=await crypto.subtle.importKey('jwk',config.verify,rsaSign,false,['verify']);
     const nonce=randomID();
     const health=await fetch(config.origin+'/v2/status?nonce='+nonce,{...options,signal:AbortSignal.timeout(9000)}).then(r=>r.json());
@@ -90,7 +94,7 @@ button.addEventListener('click',async()=>{
     button.textContent='正在提交…';
     for(let i=0;i<2;i++){
         message(i?'正在重新连接收集人…':'正在连接收集人…');
-        try {await send();break;} catch { /* 同一页重试沿用原回执号。 */ }
+        try {await send(i);break;} catch { /* 同一页重试沿用原回执号。 */ }
     }
     if(!sent){
         button.disabled=false;
