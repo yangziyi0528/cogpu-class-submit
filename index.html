@@ -4,54 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <title>CoGPU 班级电脑配置提交</title>
-    <style>
-        :root { font: 16px/1.65 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #162944; background: #edf3fc; }
-        * { box-sizing: border-box; }
-        body { margin: 0; }
-        header { padding: 17px max(20px, calc((100% - 640px) / 2)); font-size: 20px; font-weight: 760; background: #fff; border-bottom: 1px solid #dbe5f2; }
-        main { width: min(640px, calc(100% - 36px)); margin: clamp(24px, 8vw, 78px) auto; }
-        article { padding: clamp(26px, 6vw, 54px); border-radius: 20px; color: #fff; background: linear-gradient(125deg, #102545, #1a4080); }
-        h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.25; margin: 0; }
-        p { margin: 16px 0 24px; color: #dbebff; }
-        a { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 10px; background: #fff; color: #173a76; font-weight: 750; text-decoration: none; min-height: 50px; }
-        a[hidden] { display: none; }
-        a:focus-visible { outline: 3px solid #8de4d0; outline-offset: 4px; }
-        .step { margin: 15px 0 0; font-size: 15px; }
-    </style>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.trycloudflare.com; form-action 'none'; base-uri 'none'">
+    <title>CoGPU 电脑配置收集</title>
+    <link rel="stylesheet" href="panel.css">
+    <script src="submit.js?v=3" defer></script>
 </head>
 <body>
-    <header>CoGPU</header>
-    <main>
-        <article>
-            <h1>提交电脑配置</h1>
-            <p>Windows 采集工具会提交系统版本、显卡、显存、驱动、WSL 和 Docker 状态。</p>
-            <a id="download" hidden referrerpolicy="no-referrer">下载采集工具</a>
-            <p class="step" id="status" role="status">正在检查接收入口…</p>
-        </article>
+    <header>
+        <div class="shell">
+            <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CoGPU</div>
+            <span class="local">第 2 组 · 硬件环境</span>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero" aria-labelledby="title">
+            <h1 id="title">电脑配置收集</h1>
+            <p>点击下方按钮，即同意将这台电脑的系统、架构和浏览器当前使用的显卡信息加密发给第 2 组，用于准备实验环境。</p>
+            <button id="collect" type="button">采集并提交</button>
+            <div id="status" class="status" role="status" aria-live="polite">无需下载或安装。请在参加实验的电脑上操作。</div>
+        </section>
     </main>
-    <script>
-        const download = document.querySelector('#download');
-        const status = document.querySelector('#status');
-        async function loadClassLink() {
-            try {
-                const response = await fetch('class-link.json', { cache: 'no-store' });
-                if (!response.ok) throw new Error('class link unavailable');
-                const { downloadUrl } = await response.json();
-                if (!downloadUrl) {
-                    status.textContent = '本次收集暂未开启，请等收集人通知。';
-                    return;
-                }
-                if (downloadUrl !== 'CoGPU-Collect.cmd') throw new Error('invalid download address');
-                download.href = downloadUrl;
-                download.download = downloadUrl;
-                download.hidden = false;
-                status.textContent = '下载后双击文件，看到「发送成功」即可。';
-            } catch {
-                status.textContent = '暂时无法获取采集工具，请稍后刷新此页。';
-            }
-        }
-        void loadClassLink();
-    </script>
 </body>
 </html>
