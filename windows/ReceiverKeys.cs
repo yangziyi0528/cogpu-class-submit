@@ -1,0 +1,10 @@
+namespace CoGpu
+{
+    // Public RSA moduli for checking signatures and encrypting to the receiver.
+    internal static class ReceiverKeys
+    {
+        internal const string Id = "e0f6cd0ba8c81b3f8dc5073f";
+        internal const string Verify = "+Ihg6tTu+Rx3wEoW9CcHlfaQ274bqK1P1NynkNAlao0LmXUcm/n/tJZeuS4OKmBGmDwh4iS+wLJcLeOOugrJXwSTG9ZJGdOy+9wHla9AdwVvOGEFtXqv/tNLUch5qw6WVgTNFqb8ZAuny5DBT6SNzRkAc9qMjeqbeupO27RCyp7H6i0tPQoD4sFjn0mW0LKkWAe1woIdcZAu4mPNLGPJNNv4g4xquVZTt6LGY4OWzgRQLuDgtZaQvcdpdwpK1s1kLvlorEztfWd3jNULUhn07+YL81CeYyoSOuI4oPsNBjjFjFs23pV4PIWQWwwkk1zuKv3J2JaUDCLE6xZCDUQDP3By/NP92Je7JM5guSvDF0KkTnWpFnbB9hf/o2YGE4mb9aMcZ7dHULYdfzkb7IPNddFepq4Jo1/D4tHRaAz0a1YN5BlF4E16jL+PdW0G/yFSWuGVvP/u6jCy/np6LdsGnOtxAqBitsk/yZAz3We6587+IEZk6yRkW7mX8YqTEduh";
+        internal const string Encrypt = "u6Vjx5r9ugZwHh7b5WSK+NfOqV9deyRNhJsS0cbjX56CNcQs0FM5uTt0LqgEcOrwBi45vVyBwMVxA+vK9MNjdHSSxppFk0mimxz0xIjIbEiUUc9s44T9C0ptpLj2TUD9WpNpe4uj2l5suWAXYkn+xWj91IpPR2pZzQahGzvh+xxSxUwSFvHuqKZ+V9Ujz1jwv6QlWTQnwikOGuYOR4ykl88zr9q1bqPo+6IE+nfXxOJNZthmdoo8wDhcVxptDyDJsTm9gZj77A7KAzKnJVWwEm6V52qDY5ZDY43sW5WrjOsWi5GncNI0sR+iwKhT5eozqLb3erUMDpyJ0yXmY5Siot7oz3wF2KiAi3UiAkeKINFvekhIo/55AQcA9ORMfpzZY4WMqlngKWlNy7Rqvb+ndo0BD6eG+WGa7SArZ1HQO4pSZo6D+cJNasGR5oLeC09ueojd/o9pkQf8HeTfv3Iqzfzd3r4hWVvjrxz5GwlaGQ5hGu1EK+tN6TxdeJrXXWHB";
+    }
+}

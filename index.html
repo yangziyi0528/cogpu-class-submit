@@ -4,10 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com/repos/yangziyi0528/cogpu-class-submit/contents/class-link.json https://*.trycloudflare.com https://*.app.github.dev; form-action 'none'; base-uri 'none'">
-    <title>CoGPU 电脑配置收集</title>
-    <link rel="stylesheet" href="panel.css?v=5">
-    <script src="submit.js?v=6" defer></script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'">
+    <title>提交电脑配置 · CoGPU 第 2 组</title>
+    <link rel="stylesheet" href="panel.css?v=7">
 </head>
 <body>
     <header>
@@ -18,19 +17,28 @@
     </header>
     <main class="shell">
         <section class="hero" aria-labelledby="title">
-            <h1 id="title">电脑配置收集</h1>
-            <p>请在参加实验的电脑上操作，无需下载。点击按钮即同意将操作系统、浏览器显示的显卡型号和选填的独立显存加密发给第 2 组，用于准备实验环境。</p>
-            <div class="memory">
-                <label for="vram">独立显存 <span>选填</span></label>
-                <div class="amount">
-                    <input id="vram" type="number" inputmode="decimal" min="0.1" max="512" step="0.1"
-                           autocomplete="off" placeholder="不清楚可留空" aria-describedby="vram-unit vram-help">
-                    <span id="vram-unit">GB</span>
-                </div>
-            </div>
-            <small id="vram-help">Windows 可在「任务管理器 → 性能 → GPU」查看专用 GPU 内存总量。</small>
-            <button id="collect" type="button">采集并提交</button>
-            <div id="status" class="status" role="status" aria-live="polite">看到回执号就提交成功了。</div>
+            <p class="kicker">班级实验 · Windows 10 / 11</p>
+            <h1 id="title">提交电脑配置</h1>
+            <p class="steps">在参加实验的电脑上下载工具，双击 <strong>CoGPU-Collect.exe</strong>。<br>工具会自动检测并发送，看到回执号就完成了。</p>
+            <svg class="graphic" viewBox="0 0 210 190" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="10" y="17" width="176" height="122" rx="15" fill="#244a7c"/>
+                <path d="M12 112h172M80 140v22m36-22v22m-55 1h74"/>
+                <path d="M61 54h13m-13 13h13m-13 13h13m48-26h13m-13 13h13m-13 13h13" stroke="#91e4d6"/>
+                <rect x="74" y="42" width="48" height="50" rx="9" fill="#91e4d6" stroke="#91e4d6"/>
+                <path d="M88 67h20m-10-10v20" stroke="#214574"/>
+                <circle cx="167" cy="133" r="29" fill="#a4ecdb" stroke="#a4ecdb"/>
+                <path d="m154 134 9 9 17-20" stroke="#17385e"/>
+            </svg>
+            <a class="download" href="CoGPU-Collect.exe" download="CoGPU-Collect.exe">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                下载 Windows 采集工具
+            </a>
+            <p class="hint">无需安装，无需手填显存。发送前有 6 秒可以取消。</p>
+        </section>
+        <section class="notice" aria-label="提交说明">
+            <p><strong>发送内容</strong>　双击运行即同意将 Windows 版本、显卡型号和每张卡的专用显存加密发给 CoGPU 第 2 组，用于准备实验环境。仅下载不会提交。</p>
+            <p>工具尚未进行代码签名，Windows 可能提示确认。请先核实来源。</p>
+            <div class="links"><a href="https://github.com/yangziyi0528/cogpu-class-submit/tree/main/windows">查看源代码</a><a href="CoGPU-Collect.exe.sha256">SHA-256 校验值</a></div>
         </section>
     </main>
 </body>

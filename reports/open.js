@@ -28,7 +28,7 @@ async function readFolder() {
             const file=await handle.getFile();
             if(file.size>65536) continue;
             const v=JSON.parse(await file.text());
-            if(v.report?.report_id+'.json'===name && [1,2].includes(v.report?.schema_version)) saved.push(v);
+            if(v.report?.report_id+'.json'===name && [1,2,3].includes(v.report?.schema_version)) saved.push(v);
         } catch { /* Ignore incomplete files. */ }
     }
     saved.sort((a,b)=>String(b.received_at_utc).localeCompare(String(a.received_at_utc)));
@@ -38,6 +38,21 @@ async function readFolder() {
         item.className='report';
         const details=document.createElement('details');
         const summary=document.createElement('summary');
+        if(r.schema_version===3 && Array.isArray(r.gpus)){
+            summary.textContent='回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  '+r.os;
+            details.append(summary);
+            for(const card of (r.gpus.length?r.gpus.slice(0,32):[{}])){
+                const line=document.createElement('p');
+                const value=card.dedicated_mib;
+                const capacity=!Number.isSafeInteger(value)?'待确认':value<1024?value+' MiB':
+                    (value%1024===0?'':'约 ')+Math.round(value/1024*10)/10+' GiB（'+value+' MiB）';
+                line.textContent=(card.model||'待确认')+' · 独立显存 '+capacity;
+                details.append(line);
+            }
+            item.append(details);
+            list.append(item);
+            continue;
+        }
         summary.textContent='回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  '+[r.os?.family || '待确认',r.os?.version].filter(Boolean).join(' ');
         details.append(summary);
         const description=r.display_adapters?.join('、') || '';
