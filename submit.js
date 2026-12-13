@@ -65,8 +65,27 @@ async function protect(config) {
     body.tag=to64(await crypto.subtle.sign('HMAC',mac,encode(auth)));
     return body;
 }
+async function loadAddress(attempt) {
+    const config=await fetch('class-link.json?v=6&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
+    // A newly verified relay may reach the repository before Pages has rebuilt.
+    // Only consult the public address file, never send the report to GitHub.
+    if (attempt) {
+        try {
+            const url='https://api.github.com/repos/yangziyi0528/cogpu-class-submit/contents/class-link.json?ref=main';
+            const response=await fetch(url,{...options,signal:AbortSignal.timeout(4000)});
+            if(response.ok) {
+                const file=await response.json();
+                const fresh=JSON.parse(atob(file.content));
+                if(fresh.v===2 && fresh.keyId===config.keyId && fresh.encrypt?.n===config.encrypt.n &&
+                   fresh.verify?.n===config.verify.n && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(fresh.origin) &&
+                   fresh.origin!==config.origin) return {...config,origin:fresh.origin,backup:''};
+            }
+        } catch { /* The original route and signed receipt remain available. */ }
+    }
+    return config;
+}
 async function send(attempt) {
-    const config=await fetch('class-link.json?v=5&t='+Date.now(),{...options,signal:AbortSignal.timeout(8000)}).then(r=>r.json());
+    const config=await loadAddress(attempt);
     const ready=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(config.origin);
     const backup=/^https:\/\/cogpu-browser-relay-[a-z0-9]+-37080\.app\.github\.dev$/.test(config.backup) &&
         Date.now() < Date.parse(config.backupUntil);
@@ -109,7 +128,8 @@ button.addEventListener('click',async()=>{
         button.disabled=false;
         vram.disabled=Boolean(packet);
         button.textContent='重新提交';
-        message('未收到成功回执，请确认网络和收集人在线后重试。','failed');
+        message(packet?'还没收到回执，请在本页点「重新提交」，不会重复记一份。':
+            '暂时连不上收件电脑，尚未发送配置。请稍后点「重新提交」。','failed');
     }
     busy=false;
 });

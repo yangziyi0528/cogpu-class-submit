@@ -65,7 +65,7 @@ button.addEventListener('click',async()=>{
             referrer:location.origin+location.pathname,headers:{'X-CoGPU-Viewer':'open'},credentials:'omit',
             signal:AbortSignal.timeout(5000)});
         if (!response.ok || !(await response.json()).opened) throw Error('closed');
-        message('报告已在收集电脑上打开。','ok');
+        message('请切换到 Microsoft Edge 查看「收到的班级报告」，新记录会自动显示。','ok');
     } catch(e){
         if(e.name==='AbortError') {message('已取消选择。');return;}
         fallback=true;
