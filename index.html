@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.trycloudflare.com https://api.github.com; form-action 'none'; base-uri 'none'">
     <title>提交电脑配置 · CoGPU 第 2 组</title>
-    <link rel="stylesheet" href="panel.css?v=7">
+    <link rel="stylesheet" href="panel.css?v=8">
+    <script src="register.js?v=8" defer></script>
 </head>
 <body>
     <header>
@@ -19,7 +20,7 @@
         <section class="hero" aria-labelledby="title">
             <p class="kicker">班级实验 · Windows 10 / 11</p>
             <h1 id="title">提交电脑配置</h1>
-            <p class="steps">在参加实验的电脑上下载工具，双击 <strong>CoGPU-Collect.exe</strong>。<br>工具会自动检测并发送，看到回执号就完成了。</p>
+            <p class="steps">在参加实验的电脑上填写姓名和学号，下载后双击运行。<br>看到回执号就完成了。</p>
             <svg class="graphic" viewBox="0 0 210 190" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="10" y="17" width="176" height="122" rx="15" fill="#244a7c"/>
                 <path d="M12 112h172M80 140v22m36-22v22m-55 1h74"/>
@@ -29,16 +30,28 @@
                 <circle cx="167" cy="133" r="29" fill="#a4ecdb" stroke="#a4ecdb"/>
                 <path d="m154 134 9 9 17-20" stroke="#17385e"/>
             </svg>
-            <a class="download" href="CoGPU-Collect.exe" download="CoGPU-Collect.exe">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
-                下载 Windows 采集工具
-            </a>
-            <p class="hint">无需安装，无需手填显存。发送前有 6 秒可以取消。</p>
+            <form id="registration" autocomplete="off" method="post">
+                <div class="identity">
+                    <label for="student-name">姓名
+                        <input id="student-name" type="text" placeholder="请输入姓名" required maxlength="48" autocomplete="off" spellcheck="false">
+                    </label>
+                    <label for="student-id">学号
+                        <input id="student-id" type="text" placeholder="请输入完整学号" required maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false">
+                    </label>
+                </div>
+                <button id="download" class="download" type="submit" aria-describedby="privacy" disabled>
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    <span id="button-text">下载 Windows 采集工具</span>
+                </button>
+                <p id="status" class="hint" role="status">请在 1 小时内双击自己下载的文件，勿改名或转发。</p>
+                <a id="retry" class="again" href="CoGPU-Collect.exe?v=8" download="CoGPU-Collect.exe" hidden>未开始下载？点此重新下载</a>
+                <noscript>请启用浏览器的 JavaScript 后刷新页面。</noscript>
+            </form>
         </section>
         <section class="notice" aria-label="提交说明">
-            <p><strong>发送内容</strong>　双击运行即同意将 Windows 版本、显卡型号和每张卡的专用显存加密发给 CoGPU 第 2 组，用于准备实验环境。仅下载不会提交。</p>
+            <p id="privacy"><strong>收集说明</strong>　点击下载后，姓名和学号会加密暂存在第 2 组收件电脑的内存中，1 小时后失效。双击工具后，姓名、学号将与 Windows 版本、显卡型号和专用显存一起保存在收件电脑上，仅用于准备班级实验。发送前有 6 秒可以取消。</p>
             <p>工具尚未进行代码签名，Windows 可能提示确认。请先核实来源。</p>
-            <div class="links"><a href="https://github.com/yangziyi0528/cogpu-class-submit/tree/main/windows">查看源代码</a><a href="CoGPU-Collect.exe.sha256">SHA-256 校验值</a></div>
+            <div class="links"><a href="https://github.com/yangziyi0528/cogpu-class-submit">查看源代码</a><a href="CoGPU-Collect.exe.sha256?v=8">SHA-256 校验值</a></div>
         </section>
     </main>
 </body>

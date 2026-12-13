@@ -28,7 +28,7 @@ async function readFolder() {
             const file=await handle.getFile();
             if(file.size>65536) continue;
             const v=JSON.parse(await file.text());
-            if(v.report?.report_id+'.json'===name && [1,2,3].includes(v.report?.schema_version)) saved.push(v);
+            if(v.report?.report_id+'.json'===name && [1,2,3,4].includes(v.report?.schema_version)) saved.push(v);
         } catch { /* Ignore incomplete files. */ }
     }
     saved.sort((a,b)=>String(b.received_at_utc).localeCompare(String(a.received_at_utc)));
@@ -38,8 +38,10 @@ async function readFolder() {
         item.className='report';
         const details=document.createElement('details');
         const summary=document.createElement('summary');
-        if(r.schema_version===3 && Array.isArray(r.gpus)){
-            summary.textContent='回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  '+r.os;
+        const person=r.schema_version===4 && r.student ? r.student.name+'  ·  学号 '+r.student.student_id : '姓名和学号未填写';
+        const heading=person+'  ·  回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  ';
+        if([3,4].includes(r.schema_version) && Array.isArray(r.gpus)){
+            summary.textContent=heading+r.os;
             details.append(summary);
             for(const card of (r.gpus.length?r.gpus.slice(0,32):[{}])){
                 const line=document.createElement('p');
@@ -53,7 +55,7 @@ async function readFolder() {
             list.append(item);
             continue;
         }
-        summary.textContent='回执号 '+r.report_id.slice(0,8).toUpperCase()+'  ·  '+[r.os?.family || '待确认',r.os?.version].filter(Boolean).join(' ');
+        summary.textContent=heading+[r.os?.family || '待确认',r.os?.version].filter(Boolean).join(' ');
         details.append(summary);
         const description=r.display_adapters?.join('、') || '';
         const parts=r.schema_version===2 && description.match(/^(.*?) · 独立显存 (\d{1,3}(?:\.\d)? GB)$/);

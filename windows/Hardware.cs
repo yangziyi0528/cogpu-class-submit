@@ -26,13 +26,46 @@ namespace CoGpu
         }
     }
 
-    // These are the only fields in the encrypted report. No device identifiers.
+    internal sealed class Student
+    {
+        public string name { get; set; }
+        public string student_id { get; set; }
+        internal bool Valid()
+        {
+            return !String.IsNullOrWhiteSpace(name) && name.Length<=48 && name==name.Trim()
+                && Regex.IsMatch(name,@"\A[\p{L}\p{M} .·•'’\-]+\z") && Regex.IsMatch(name,@"\p{L}")
+                && Regex.IsMatch(student_id??"",@"\A[A-Za-z0-9][A-Za-z0-9_-]{0,39}\z");
+        }
+    }
+
+    // Either a code from the download or a manually entered identity, never both.
     internal sealed class Report
     {
-        public int schema_version { get { return 3; } }
+        public int schema_version { get { return 4; } }
         public string report_id { get; set; }
         public string os { get; set; }
         public List<GraphicsCard> gpus { get; set; }
+        internal string Pairing { get; set; }
+        internal Student Student { get; set; }
+
+        internal static string PairingFromFile(string path)
+        {
+            Match match=Regex.Match(Path.GetFileName(path)??"",
+                @"\ACoGPU-Collect-([a-f0-9]{32})(?: ?\(\d+\))?\.exe\z",
+                RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+            return match.Success ? match.Groups[1].Value.ToLowerInvariant() : null;
+        }
+
+        internal object Payload()
+        {
+            var data=new Dictionary<string,object>{
+                {"schema_version",schema_version},{"report_id",report_id},{"os",os},{"gpus",gpus}
+            };
+            if(Student==null && Regex.IsMatch(Pairing??"", @"\A[a-f0-9]{32}\z"))data["pairing"]=Pairing;
+            else if(Pairing==null && Student!=null && Student.Valid())data["student"]=Student;
+            else throw new InvalidDataException("Missing or ambiguous student information.");
+            return data;
+        }
     }
 
     internal static class Hardware

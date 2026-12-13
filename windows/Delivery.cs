@@ -28,6 +28,7 @@ namespace CoGpu
         private static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength=32768, RecursionLimit=12 };
         private readonly Envelope packet;
         internal bool Submitted { get; private set; }
+        internal bool PairExpired { get; private set; }
         internal string Receipt { get { return packet.id.Substring(0,8).ToUpperInvariant(); } }
 
         internal Delivery(Report report) { packet=Protect(report); }
@@ -50,7 +51,7 @@ namespace CoGpu
 
         internal static Envelope Protect(Report report)
         {
-            byte[] plain=Encoding.UTF8.GetBytes(Json.Serialize(report));
+            byte[] plain=Encoding.UTF8.GetBytes(Json.Serialize(report.Payload()));
             byte[] material=new byte[64], encKey=new byte[32], macKey=new byte[32];
             try
             {
@@ -97,7 +98,7 @@ namespace CoGpu
             var request=(HttpWebRequest)WebRequest.Create(url);
             request.Method=body==null?"GET":"POST";
             request.Accept="application/json";
-            request.UserAgent="CoGPU-Windows-Collector/1.0";
+            request.UserAgent="CoGPU-Windows-Collector/1.1";
             request.AllowAutoRedirect=false;
             request.UseDefaultCredentials=false;
             request.Timeout=body==null?9500:13500;
@@ -169,7 +170,18 @@ namespace CoGpu
                     if(Value(receipt,"report_id")==packet.id && Signed(proof,Value(receipt,"signature")))return true;
                 }
                 catch(OperationCanceledException){return false;}
-                catch(WebException e){ if(e.Response!=null)e.Response.Dispose(); }
+                catch(WebException e)
+                {
+                    using(var response=e.Response as HttpWebResponse)
+                    {
+                        if(response!=null && response.StatusCode==HttpStatusCode.Gone &&
+                           response.ResponseUri.AbsolutePath=="/v2/submit")
+                        {
+                            PairExpired=true;
+                            return false;
+                        }
+                    }
+                }
                 catch(IOException){}
                 catch(InvalidDataException){}
                 catch(FormatException){}
